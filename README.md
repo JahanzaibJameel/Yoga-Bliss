@@ -56,12 +56,12 @@ Yoga Bliss is a cutting-edge yoga platform that transcends traditional fitness a
 ## 🛠️ Technology Stack
 
 ### Frontend (2026 Stack)
-- **Framework**: Next.js 16 with App Router (Latest 2026 release)
-- **Language**: TypeScript 5.0+ (strict mode with modern types)
+- **Framework**: Next.js 16.4.2 with App Router
+- **Language**: TypeScript 5.9+ (strict mode with modern types)
 - **Styling**: Tailwind CSS 4.0+ with custom design system
-- **Animations**: Framer Motion 11+ for smooth interactions
-- **Icons**: Lucide React 0.400+ icon library
-- **State Management**: React 18 hooks and context API
+- **Animations**: Framer Motion 12+ for smooth interactions
+- **Icons**: Lucide React 0.575+ icon library
+- **State Management**: Zustand 5.0+ and React Context API
 - **Build Tool**: Turbopack (Next.js 16 advanced bundler)
 
 ### Architecture
@@ -70,13 +70,15 @@ Yoga Bliss is a cutting-edge yoga platform that transcends traditional fitness a
 - **Performance Optimized**: Lazy loading and code splitting
 - **SEO Friendly**: Meta tags and structured data
 - **Accessibility**: WCAG 2.1 compliant
+- **Security**: CSP with nonces, secure headers via middleware
 
-### Development Tools (2026)
+### Development Tools
 - **Build Tool**: Turbopack (Next.js 16 advanced bundler)
-- **Linting**: ESLint 9+ with TypeScript rules and 2026 standards
-- **Code Quality**: Clean, maintainable, comment-free codebase
-- **Package Manager**: npm 10+ or yarn 4.0+ (modern versions)
-- **Testing**: Jest 29+ and React Testing Library for 2026 testing standards
+- **Linting**: ESLint 9+ with eslint-config-next
+- **Testing**: Jest 30+ and React Testing Library
+- **Package Manager**: npm 11+ (workspaces configured)
+- **Security**: Vendored patched `braces@3.0.4` (CVE-2026-93687 mitigation)
+
 
 ## 📱 Pages & Features
 
@@ -121,7 +123,7 @@ Yoga Bliss is a cutting-edge yoga platform that transcends traditional fitness a
 
 ### Prerequisites (2026 Requirements)
 - Node.js 18+ (LTS version recommended)
-- npm 10+ or yarn 4.0+ (modern package managers)
+- npm 11+ (workspaces support required)
 - Modern browser with ES2022 support
 - 8GB+ RAM for optimal development experience
 
@@ -131,7 +133,7 @@ Yoga Bliss is a cutting-edge yoga platform that transcends traditional fitness a
 git clone https://github.com/JahanzaibJameel/Yoga-Bliss
 
 # Navigate to project directory
-cd yoga-bliss
+cd Yoga-Bliss
 
 # Install dependencies
 npm install
@@ -149,6 +151,12 @@ npm run build
 
 # Start production server
 npm start
+
+# Run linting
+npm run lint
+
+# Run tests
+npm test
 ```
 
 ## 📊 Performance Metrics (2026 Standards)
@@ -169,6 +177,11 @@ Create a `.env.local` file for environment-specific configuration:
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 NEXT_PUBLIC_API_URL=http://localhost:3001
 ```
+
+### Security Notes
+- CSP headers are applied via `src/middleware.ts` with nonce-based script loading; `unsafe-eval` is allowed only in development.
+- The `braces` dependency is vendored and patched at `patches/braces` (version `3.0.4`) to mitigate CVE-2026-93687. The package uses npm workspaces to install dependencies for the local package. The fix enforces a maximum brace nesting depth of 100.
+
 
 ### Customization
 - **Theme**: Modify Tailwind config for color schemes
@@ -224,11 +237,12 @@ We welcome contributions to Yoga Bliss! Please follow these 2026 development gui
 
 1. **Code Quality**: Maintain clean, comment-free code with modern patterns
 2. **TypeScript**: Ensure full type safety with strict mode
-3. **Testing**: Add tests for new features with Jest 29+ and React Testing Library
+3. **Testing**: Add tests for new features with Jest 30+ and React Testing Library
 4. **Documentation**: Update README and inline documentation
 5. **Performance**: Optimize for Core Web Vitals and bundle size
 6. **Accessibility**: Follow WCAG 2.1 AA standards
-7. **Security**: Follow OWASP guidelines for web applications
+7. **Security**: Follow OWASP guidelines for web applications; run `npm audit` before merging dependencies changes
+
 
 ### Development Workflow (2026)
 
