@@ -54,14 +54,14 @@ const HomePage: React.FC = () => {
   ];
 
   const stats = [
-    { label: 'Active Users', value: '50K+', icon: Users, color: 'text-blue-600' },
-    { label: 'Classes Completed', value: '1M+', icon: Calendar, color: 'text-green-600' },
-    { label: 'Expert Instructors', value: '200+', icon: Award, color: 'text-purple-600' },
-    { label: 'User Satisfaction', value: '98%', icon: Heart, color: 'text-red-600' }
+    { label: 'Active Users', value: '50K+', icon: Users, color: 'fg-primary' },
+    { label: 'Classes Completed', value: '1M+', icon: Calendar, color: 'fg-primary' },
+    { label: 'Expert Instructors', value: '200+', icon: Award, color: 'fg-primary' },
+    { label: 'User Satisfaction', value: '98%', icon: Heart, color: 'fg-primary' }
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-pink-50 dark:from-gray-900 dark:via-gray-800 dark:to-purple-900">
+    <div className="min-h-screen bg-bg">
       {/* Hero Section */}
       <motion.section
         initial={{ opacity: 0, y: 20 }}
@@ -73,7 +73,7 @@ const HomePage: React.FC = () => {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.2 }}
-            className="text-5xl md:text-7xl font-bold mb-6 gradient-text"
+            className="text-5xl md:text-7xl font-bold mb-6"
           >
             Transform Your Life with Yoga
           </motion.h1>
@@ -82,9 +82,9 @@ const HomePage: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto"
+            className="text-xl md:text-2xl text-fg-muted mb-8 max-w-3xl mx-auto"
           >
-            Join millions finding inner peace, strength, and balance through our AI-powered yoga platform
+            Join millions finding inner peace, strength, and balance through our yoga platform
           </motion.p>
 
           <motion.div
@@ -117,10 +117,10 @@ const HomePage: React.FC = () => {
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
-        className="py-16 px-4 bg-white dark:bg-gray-800"
+        className="py-16 px-4 bg-gray-50 dark:bg-gray-900"
       >
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {stats.map((stat, index) => (
               <motion.div
                 key={stat.label}
@@ -130,13 +130,13 @@ const HomePage: React.FC = () => {
                 transition={{ delay: index * 0.1 }}
                 className="text-center"
               >
-                <div className={`w-12 h-12 mx-auto mb-4 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center ${stat.color}`}>
+                <div className="w-12 h-12 mx-auto mb-4 rounded-2xl bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
                   <stat.icon className="w-6 h-6" />
                 </div>
-                <div className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-2">
+                <div className="text-3xl font-bold mb-2">
                   {stat.value}
                 </div>
-                <div className="text-gray-600 dark:text-gray-400">
+                <div className="text-fg-muted">
                   {stat.label}
                 </div>
               </motion.div>
@@ -159,15 +159,13 @@ const HomePage: React.FC = () => {
             viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <h2 className="text-4xl font-bold mb-4 text-gray-900 dark:text-gray-100">
-              Featured Classes
-            </h2>
-            <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+            <h2 className="text-4xl font-bold mb-4">Featured Classes</h2>
+            <p className="text-fg-muted max-w-2xl mx-auto">
               Discover our most popular yoga sessions led by world-class instructors
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {featuredClasses.map((classItem, index) => (
               <motion.div
                 key={classItem.id}
@@ -175,11 +173,11 @@ const HomePage: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                whileHover={{ y: -5 }}
+                whileHover={{ y: -4 }}
               >
-                <Card variant="elevated" className="overflow-hidden group">
-                  <div className="relative h-48 bg-gradient-to-br from-purple-400 to-pink-400">
-                    <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors" />
+                <Card variant="elevated" className="overflow-hidden">
+                  <div className="relative h-48 bg-gradient-to-br from-purple-100 to-pink-100">
+                    <div className="absolute inset-0 bg-black/10 transition-colors group-hover:bg-black/20" />
                     <div className="absolute top-4 right-4">
                       <Badge variant="default" size="sm">
                         {classItem.category}
@@ -195,7 +193,7 @@ const HomePage: React.FC = () => {
                   </div>
                   
                   <div className="p-6">
-                    <h3 className="text-xl font-semibold mb-2 text-gray-900 dark:text-gray-100">
+                    <h3 className="text-xl font-semibold mb-2 text-fg">
                       {classItem.title}
                     </h3>
                     
@@ -205,7 +203,7 @@ const HomePage: React.FC = () => {
                         fallback={classItem.instructor}
                         className="w-8 h-8"
                       />
-                      <span className="text-gray-600 dark:text-gray-400 text-sm">
+                      <span className="text-fg-muted text-sm">
                         {classItem.instructor}
                       </span>
                     </div>
@@ -214,15 +212,13 @@ const HomePage: React.FC = () => {
                       <Badge variant="secondary" size="sm">
                         {classItem.level}
                       </Badge>
-                      <span className="text-gray-600 dark:text-gray-400 text-sm">
+                      <span className="text-fg-muted text-sm">
                         {classItem.spots} spots left
                       </span>
                     </div>
 
                     <div className="flex items-center justify-between">
-                      <span className="text-2xl font-bold text-purple-600 dark:text-purple-400">
-                        ${classItem.price}
-                      </span>
+                      <span className="text-xl font-bold fg-primary">$${classItem.price}</span>
                       <Button
                         variant="primary"
                         size="sm"
@@ -244,7 +240,7 @@ const HomePage: React.FC = () => {
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
-        className="py-20 px-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white"
+        className="py-20 px-4 bg-gray-50 dark:bg-gray-900"
       >
         <div className="max-w-4xl mx-auto text-center">
           <motion.h2
@@ -261,7 +257,7 @@ const HomePage: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="text-xl mb-8 opacity-90"
+            className="text-xl mb-8"
           >
             Join thousands of students transforming their lives through yoga
           </motion.p>
@@ -273,10 +269,10 @@ const HomePage: React.FC = () => {
             transition={{ delay: 0.4 }}
           >
             <Button
-              variant="secondary"
+              variant="primary"
               size="lg"
               onClick={() => setIsLoading(true)}
-              className="bg-white text-purple-600 hover:bg-gray-100"
+              className="bg-primary text-white hover:bg-purple-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               Get Started Free
             </Button>
