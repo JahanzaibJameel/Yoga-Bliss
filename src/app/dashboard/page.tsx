@@ -24,6 +24,34 @@ import {
   Star
 } from 'lucide-react';
 
+interface StatCardProps {
+  icon: React.ReactNode;
+  label: string;
+  value: string | number;
+  color?: string;
+}
+
+const StatCard: React.FC<StatCardProps> = ({
+  icon, label, value, color = 'fg-primary'
+}) => (
+  <motion.div
+    whileHover={{ scale: 1.03 }}
+    transition={{ duration: 0.2 }}
+  >
+    <Card variant="elevated" className="p-6 text-center">
+      <div className={`w-12 h-12 mx-auto mb-4 rounded-2xl bg-gray-100 dark:bg-gray-800 flex items-center justify-center ${color}`}>
+        {icon}
+      </div>
+      <div className="text-2xl font-bold mb-2">
+        {value}
+      </div>
+      <div className="text-fg-muted text-sm">
+        {label}
+      </div>
+    </Card>
+  </motion.div>
+);
+
 const DashboardPage: React.FC = () => {
   const [activeTab, setActiveTab] = React.useState('overview');
 
@@ -34,8 +62,8 @@ const DashboardPage: React.FC = () => {
     longestStreak: 28,
     favoriteStyle: 'Vinyasa',
     level: 'Intermediate',
-    nextGoal: 15,
-    completedGoals: 8
+    nextGoal: 4,
+    completedGoals: 1
   };
 
   const recentClasses = [
@@ -138,29 +166,8 @@ const DashboardPage: React.FC = () => {
     { day: 'Sun', minutes: 30 }
   ];
 
-  const StatCard: React.FC<{ icon: React.ReactNode; label: string; value: string | number; color?: string }> = ({ 
-    icon, label, value, color = 'text-purple-600' 
-  }) => (
-    <motion.div
-      whileHover={{ scale: 1.05 }}
-      transition={{ duration: 0.2 }}
-    >
-      <Card variant="elevated" className="p-6 text-center">
-        <div className={`w-12 h-12 mx-auto mb-4 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center ${color}`}>
-          {icon}
-        </div>
-        <div className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2">
-          {value}
-        </div>
-        <div className="text-sm text-gray-600 dark:text-gray-400">
-          {label}
-        </div>
-      </Card>
-    </motion.div>
-  );
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-pink-50 dark:from-gray-900 dark:via-gray-800 dark:to-purple-900">
+    <div className="min-h-screen bg-bg">
       <div className="max-w-7xl mx-auto px-4 py-8">
         {/* Header */}
         <motion.div
@@ -170,10 +177,10 @@ const DashboardPage: React.FC = () => {
         >
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-2">
+              <h1 className="text-3xl font-bold fg-primary mb-2">
                 Welcome back, Yoga Enthusiast!
               </h1>
-              <p className="text-gray-600 dark:text-gray-300">
+              <p className="text-fg-muted">
                 Track your progress and continue your yoga journey
               </p>
             </div>
@@ -203,16 +210,16 @@ const DashboardPage: React.FC = () => {
             value={userStats.totalMinutes}
           />
           <StatCard
-            icon={<Flame className="w-6 h-6 text-orange-600" />}
+            icon={<Flame className="w-6 h-6" />}
             label="Current Streak"
             value={`${userStats.currentStreak} days`}
-            color="text-orange-600"
+            color="fg-primary"
           />
           <StatCard
-            icon={<Award className="w-6 h-6 text-yellow-600" />}
+            icon={<Award className="w-6 h-6" />}
             label="Achievements"
-            value={`${userStats.completedGoals}/15`}
-            color="text-yellow-600"
+            value={`${userStats.completedGoals}/4`}
+            color="fg-primary"
           />
         </motion.div>
 
@@ -241,7 +248,7 @@ const DashboardPage: React.FC = () => {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 {/* Recent Classes */}
                 <Card variant="elevated" className="p-6">
-                  <h3 className="text-xl font-semibold mb-4 text-gray-900 dark:text-gray-100">
+                  <h3 className="text-xl font-semibold mb-4 fg-primary">
                     Recent Classes
                   </h3>
                   <div className="space-y-4">
@@ -251,23 +258,23 @@ const DashboardPage: React.FC = () => {
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.1 * index }}
-                        className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800 rounded-lg"
+                        className="flex items-center justify-between p-4 bg-card dark:bg-gray-900 rounded-lg"
                       >
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center">
-                            <Play className="w-5 h-5 text-purple-600 dark:text-purple-400" />
+                          <div className="w-10 h-10 bg-primary/10 dark:bg-primary/20 rounded-full flex items-center justify-center">
+                            <Play className="w-5 h-5 fg-primary" />
                           </div>
                           <div>
-                            <h4 className="font-medium text-gray-900 dark:text-gray-100">
+                            <h4 className="font-medium fg-primary">
                               {classItem.title}
                             </h4>
-                            <p className="text-sm text-gray-600 dark:text-gray-400">
+                            <p className="text-fg-muted text-sm">
                               {classItem.instructor} • {classItem.duration} min
                             </p>
                           </div>
                         </div>
                         <div className="text-right">
-                          <div className="flex items-center gap-1 text-yellow-500">
+                          <div className="flex items-center gap-1 text-primary">
                             {[...Array(5)].map((_, i) => (
                               <Star
                                 key={i}
@@ -275,21 +282,21 @@ const DashboardPage: React.FC = () => {
                               />
                             ))}
                           </div>
-                          <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                          <p className="text-xs text-fg-muted mt-1">
                             {classItem.date}
                           </p>
                         </div>
                       </motion.div>
                     ))}
                   </div>
-                  <Button variant="outline" className="w-full mt-4">
+                  <Button variant="secondary" className="w-full mt-4">
                     View All Classes
                   </Button>
                 </Card>
 
                 {/* Weekly Progress */}
                 <Card variant="elevated" className="p-6">
-                  <h3 className="text-xl font-semibold mb-4 text-gray-900 dark:text-gray-100">
+                  <h3 className="text-xl font-semibold mb-4 fg-primary">
                     Weekly Progress
                   </h3>
                   <div className="space-y-4">
@@ -301,7 +308,7 @@ const DashboardPage: React.FC = () => {
                         transition={{ delay: 0.1 * index }}
                         className="flex items-center gap-4"
                       >
-                        <div className="w-12 text-sm font-medium text-gray-600 dark:text-gray-400">
+                        <div className="w-12 text-sm font-medium fg-muted">
                           {day.day}
                         </div>
                         <div className="flex-1">
@@ -312,18 +319,18 @@ const DashboardPage: React.FC = () => {
                             showLabel={false}
                           />
                         </div>
-                        <div className="w-16 text-sm text-right text-gray-600 dark:text-gray-400">
+                        <div className="w-16 text-sm text-right fg-muted">
                           {day.minutes > 0 && `${day.minutes} min`}
                         </div>
                       </motion.div>
                     ))}
                   </div>
-                  <div className="mt-6 pt-4 border-t border-gray-200 dark:border-gray-700">
+                  <div className="mt-6 pt-4 border-t border-border">
                     <div className="flex justify-between items-center">
-                      <span className="text-sm text-gray-600 dark:text-gray-400">
+                      <span className="text-sm text-fg-muted">
                         Total this week
                       </span>
-                      <span className="text-lg font-semibold text-purple-600 dark:text-purple-400">
+                      <span className="text-lg font-semibold fg-primary">
                         {weeklyProgress.reduce((sum, day) => sum + day.minutes, 0)} min
                       </span>
                     </div>
@@ -336,17 +343,17 @@ const DashboardPage: React.FC = () => {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 {/* Level Progress */}
                 <Card variant="elevated" className="p-6">
-                  <h3 className="text-xl font-semibold mb-4 text-gray-900 dark:text-gray-100">
+                  <h3 className="text-xl font-semibold mb-4 fg-primary">
                     Level Progress
                   </h3>
                   <div className="text-center mb-6">
-                    <div className="w-24 h-24 mx-auto mb-4 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white text-2xl font-bold">
+                    <div className="w-24 h-24 mx-auto mb-4 bg-primary/10 dark:bg-primary/20 rounded-full flex items-center justify-center text-primary text-2xl font-bold">
                       {userStats.level}
                     </div>
-                    <h4 className="text-lg font-medium text-gray-900 dark:text-gray-100">
+                    <h4 className="text-lg font-medium fg-primary">
                       {userStats.level} Yogi
                     </h4>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">
+                    <p className="text-fg-muted">
                       {userStats.totalClasses} classes completed
                     </p>
                   </div>
@@ -361,18 +368,18 @@ const DashboardPage: React.FC = () => {
 
                 {/* Goals */}
                 <Card variant="elevated" className="p-6">
-                  <h3 className="text-xl font-semibold mb-4 text-gray-900 dark:text-gray-100">
+                  <h3 className="text-xl font-semibold mb-4 fg-primary">
                     Current Goals
                   </h3>
                   <div className="space-y-4">
-                    <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                    <div className="flex items-center justify-between p-4 bg-border rounded-lg">
                       <div className="flex items-center gap-3">
-                        <Target className="w-5 h-5 text-purple-600" />
+                        <Target className="w-5 h-5 fg-primary" />
                         <div>
-                          <h4 className="font-medium text-gray-900 dark:text-gray-100">
+                          <h4 className="font-medium fg-primary">
                             Monthly Challenge
                           </h4>
-                          <p className="text-sm text-gray-600 dark:text-gray-400">
+                          <p className="text-fg-muted text-sm">
                             20 classes this month
                           </p>
                         </div>
@@ -381,14 +388,14 @@ const DashboardPage: React.FC = () => {
                         15/20
                       </Badge>
                     </div>
-                    <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                    <div className="flex items-center justify-between p-4 bg-border rounded-lg">
                       <div className="flex items-center gap-3">
-                        <Zap className="w-5 h-5 text-yellow-600" />
+                        <Zap className="w-5 h-5 fg-primary" />
                         <div>
-                          <h4 className="font-medium text-gray-900 dark:text-gray-100">
+                          <h4 className="font-medium fg-primary">
                             Streak Master
                           </h4>
-                          <p className="text-sm text-gray-600 dark:text-gray-400">
+                          <p className="text-fg-muted text-sm">
                             Beat your longest streak
                           </p>
                         </div>
@@ -411,15 +418,15 @@ const DashboardPage: React.FC = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.1 * index }}
                   >
-                    <Card variant="elevated" className={`p-6 ${achievement.unlocked ? 'bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20' : ''}`}>
+                    <Card variant="elevated" className={`p-6 ${achievement.unlocked ? 'bg-primary/10 dark:bg-primary/20 border border-primary/20' : 'bg-border'}`}>
                       <div className="text-center">
-                        <div className={`text-4xl mb-4 ${achievement.unlocked ? '' : 'grayscale opacity-50'}`}>
+                        <div className={`text-4xl mb-4 ${achievement.unlocked ? '' : 'opacity-50'}`}>
                           {achievement.icon}
                         </div>
-                        <h3 className="text-lg font-semibold mb-2 text-gray-900 dark:text-gray-100">
+                        <h3 className="text-lg font-semibold mb-2 fg-primary">
                           {achievement.title}
                         </h3>
-                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                        <p className="text-fg-muted text-sm mb-4">
                           {achievement.description}
                         </p>
                         {!achievement.unlocked && (
@@ -452,7 +459,7 @@ const DashboardPage: React.FC = () => {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 {/* Upcoming Classes */}
                 <Card variant="elevated" className="p-6">
-                  <h3 className="text-xl font-semibold mb-4 text-gray-900 dark:text-gray-100">
+                  <h3 className="text-xl font-semibold mb-4 fg-primary">
                     Upcoming Classes
                   </h3>
                   <div className="space-y-4">
@@ -462,17 +469,17 @@ const DashboardPage: React.FC = () => {
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.1 * index }}
-                        className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800 rounded-lg"
+                        className="flex items-center justify-between p-4 bg-card dark:bg-gray-900 rounded-lg"
                       >
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center">
-                            <Calendar className="w-5 h-5 text-green-600 dark:text-green-400" />
+                          <div className="w-10 h-10 bg-primary/10 dark:bg-primary/20 rounded-full flex items-center justify-center">
+                            <Calendar className="w-5 h-5 fg-primary" />
                           </div>
                           <div>
-                            <h4 className="font-medium text-gray-900 dark:text-gray-100">
+                            <h4 className="font-medium fg-primary">
                               {classItem.title}
                             </h4>
-                            <p className="text-sm text-gray-600 dark:text-gray-400">
+                            <p className="text-fg-muted text-sm">
                               {classItem.instructor} • {classItem.time}
                             </p>
                           </div>
@@ -490,7 +497,7 @@ const DashboardPage: React.FC = () => {
 
                 {/* Quick Actions */}
                 <Card variant="elevated" className="p-6">
-                  <h3 className="text-xl font-semibold mb-4 text-gray-900 dark:text-gray-100">
+                  <h3 className="text-xl font-semibold mb-4 fg-primary">
                     Quick Actions
                   </h3>
                   <div className="space-y-3">
