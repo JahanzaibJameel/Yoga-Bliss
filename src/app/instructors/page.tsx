@@ -85,21 +85,21 @@ const InstructorsPage: React.FC = () => {
 
   const InstructorCard: React.FC<typeof instructors[0]> = (instructor) => (
     <motion.div
-      whileHover={{ y: -5 }}
+      whileHover={{ y: -4 }}
       transition={{ duration: 0.2 }}
     >
-      <Card variant="elevated" className="overflow-hidden group">
-        <div className="relative h-64 bg-gradient-to-br from-purple-400 to-pink-400">
-          <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors" />
+      <Card variant="elevated" className="overflow-hidden">
+        <div className="relative h-64 bg-card">
+          <div className="absolute inset-0 bg-black/10 transition-colors group-hover:bg-black/20" />
           <div className="absolute bottom-4 left-4 right-4 text-white">
-            <h3 className="text-2xl font-bold mb-1">{instructor.name}</h3>
-            <p className="text-sm opacity-90">{instructor.title}</p>
+            <h3 className="text-2xl font-bold">{instructor.name}</h3>
+            <p className="text-sm">{instructor.title}</p>
           </div>
         </div>
         
         <div className="p-6">
           {/* Bio */}
-          <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 line-clamp-3">
+          <p className="text-fg-muted text-sm mb-4 line-clamp-3">
             {instructor.bio}
           </p>
 
@@ -115,33 +115,33 @@ const InstructorsPage: React.FC = () => {
           {/* Stats */}
           <div className="grid grid-cols-3 gap-4 mb-4 text-center">
             <div>
-              <div className="flex items-center justify-center gap-1 text-yellow-500 dark:text-yellow-400 mb-1">
-                <Star className="w-4 h-4 fill-current" />
+              <div className="flex items-center justify-center gap-1 text-primary mb-1">
+                <Star className="w-4 h-4 fill-primary" />
                 <span className="font-semibold">{instructor.rating}</span>
               </div>
-              <div className="text-xs text-gray-500 dark:text-gray-400">Rating</div>
+              <div className="text-xs fg-muted">Rating</div>
             </div>
             <div>
-              <div className="font-semibold text-gray-900 dark:text-gray-100 mb-1">
+              <div className="font-semibold fg-primary mb-1">
                 {instructor.students}
               </div>
-              <div className="text-xs text-gray-500 dark:text-gray-400">Students</div>
+              <div className="text-xs fg-muted">Students</div>
             </div>
             <div>
-              <div className="font-semibold text-gray-900 dark:text-gray-100 mb-1">
+              <div className="font-semibold fg-primary mb-1">
                 {instructor.classes}
               </div>
-              <div className="text-xs text-gray-500 dark:text-gray-400">Classes</div>
+              <div className="text-xs fg-muted">Classes</div>
             </div>
           </div>
 
           {/* Next Class */}
-          <div className="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-3 mb-4">
-            <div className="flex items-center gap-2 text-sm text-purple-700 dark:text-purple-300">
+          <div className="bg-border rounded-lg p-3 mb-4">
+            <div className="flex items-center gap-2 text-sm fg-primary">
               <Calendar className="w-4 h-4" />
               <span className="font-medium">Next Class:</span>
             </div>
-            <div className="text-xs text-purple-600 dark:text-purple-400 mt-1">
+            <div className="text-xs fg-primary mt-1">
               {instructor.nextClass}
             </div>
           </div>
@@ -168,7 +168,7 @@ const InstructorsPage: React.FC = () => {
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-pink-50 dark:from-gray-900 dark:via-gray-800 dark:to-purple-900">
+    <div className="min-h-screen bg-bg">
       <div className="max-w-7xl mx-auto px-4 py-8">
         {/* Header */}
         <motion.div
@@ -176,10 +176,10 @@ const InstructorsPage: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-12"
         >
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-gray-100">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-fg">
             Expert Instructors
           </h1>
-          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+          <p className="text-fg-muted max-w-2xl mx-auto">
             Learn from world-class yoga teachers dedicated to your growth and well-being
           </p>
         </motion.div>
@@ -231,17 +231,17 @@ const InstructorsPage: React.FC = () => {
           transition={{ delay: 0.3 }}
           className="mt-16 text-center"
         >
-          <Card variant="elevated" className="p-8 bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+          <Card variant="elevated" className="p-8 bg-border text-center">
             <h2 className="text-3xl font-bold mb-4">
               Become an Instructor
             </h2>
-            <p className="text-lg mb-6 opacity-90 max-w-2xl mx-auto">
+            <p className="text-lg mb-6">
               Join our community of expert yoga instructors and help transform lives through the power of yoga
             </p>
             <Button
-              variant="secondary"
+              variant="primary"
               size="lg"
-              className="bg-white text-purple-600 hover:bg-gray-100"
+              className="bg-primary text-white hover:bg-purple-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               Apply to Teach
             </Button>
