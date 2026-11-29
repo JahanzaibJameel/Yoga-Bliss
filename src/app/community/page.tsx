@@ -24,6 +24,7 @@ import {
 const CommunityPage: React.FC = () => {
   const [activeTab, setActiveTab] = React.useState('feed');
   const [searchTerm, setSearchTerm] = React.useState('');
+  const [searchError, setSearchError] = React.useState<string | null>(null);
 
   const posts = [
     {
@@ -126,73 +127,86 @@ const CommunityPage: React.FC = () => {
     }
   ];
 
-  const PostCard: React.FC<typeof posts[0]> = (post) => (
-    <motion.div
-      whileHover={{ y: -2 }}
-      transition={{ duration: 0.2 }}
-    >
-      <Card variant="elevated" className="overflow-hidden">
-        <div className="p-6">
-          {/* Header */}
-          <div className="flex items-start justify-between mb-4">
-            <div className="flex items-center gap-3">
-              <Avatar
-                size="md"
-                fallback={post.avatar}
-                className="w-10 h-10"
-              />
-              <div>
-                <h4 className="font-semibold text-gray-900 dark:text-gray-100">
-                  {post.author}
-                </h4>
-                <p className="text-sm text-gray-500 dark:text-gray-400">
-                  {post.time}
-                </p>
+  const PostCard: React.FC<typeof posts[0]> = (post) => {
+    const [liked, setLiked] = React.useState(false);
+    
+    const handleLike = () => {
+      setLiked(prev => {
+        const next = !prev;
+        return next;
+      });
+    };
+    
+    const likeCount = liked ? post.likes + 1 : post.likes;
+    
+    return (
+      <motion.div
+        whileHover={{ y: -2 }}
+        transition={{ duration: 0.2 }}
+      >
+        <Card variant="elevated" className="overflow-hidden">
+          <div className="p-6">
+            {/* Header */}
+            <div className="flex items-start justify-between mb-4">
+              <div className="flex items-center gap-3">
+                <Avatar
+                  size="md"
+                  fallback={post.avatar}
+                  className="w-10 h-10"
+                />
+                <div>
+                  <h4 className="font-semibold fg-primary">
+                    {post.author}
+                  </h4>
+                  <p className="text-fg-muted text-sm">
+                    {post.time}
+                  </p>
+                </div>
+              </div>
+              <Button variant="ghost" size="sm" icon={<Share2 className="w-4 h-4" />} />
+            </div>
+
+            {/* Content */}
+            <p className="text-fg-muted mb-4">
+              {post.content}
+            </p>
+
+            {/* Image */}
+            {post.image && (
+              <div className="mb-4 rounded-lg overflow-hidden bg-card h-48" />
+            )}
+
+            {/* Tags */}
+            <div className="flex flex-wrap gap-2 mb-4">
+              {post.tags.map((tag) => (
+                <Badge key={tag} variant="secondary" size="sm">
+                  #{tag}
+                </Badge>
+              ))}
+            </div>
+
+            {/* Actions */}
+            <div className="flex items-center justify-between pt-4 border-t border-border">
+              <div className="flex items-center gap-4">
+                <button className="flex items-center gap-2 text-fg-muted hover:text-primary transition-colors" onClick={handleLike}>
+                  <Heart className={liked ? 'w-5 h-5 text-primary' : 'w-5 h-5'} />
+                  <span className="text-sm">{likeCount}</span>
+                </button>
+                <button className="flex items-center gap-2 text-fg-muted hover:text-primary transition-colors">
+                  <MessageCircle className="w-5 h-5" />
+                  <span className="text-sm">{post.comments}</span>
+                </button>
+                <button className="flex items-center gap-2 text-fg-muted hover:text-primary transition-colors">
+                  <Share2 className="w-5 h-5" />
+                  <span className="text-sm">{post.shares}</span>
+                </button>
               </div>
             </div>
-            <Button variant="ghost" size="sm" icon={<Share2 className="w-4 h-4" />} />
           </div>
-
-          {/* Content */}
-          <p className="text-gray-700 dark:text-gray-300 mb-4">
-            {post.content}
-          </p>
-
-          {/* Image */}
-          {post.image && (
-            <div className="mb-4 rounded-lg overflow-hidden bg-gradient-to-br from-purple-400 to-pink-400 h-64" />
-          )}
-
-          {/* Tags */}
-          <div className="flex flex-wrap gap-2 mb-4">
-            {post.tags.map((tag) => (
-              <Badge key={tag} variant="secondary" size="sm">
-                #{tag}
-              </Badge>
-            ))}
-          </div>
-
-          {/* Actions */}
-          <div className="flex items-center justify-between pt-4 border-t border-gray-200 dark:border-gray-700">
-            <div className="flex items-center gap-4">
-              <button className="flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-red-500 transition-colors">
-                <Heart className="w-5 h-5" />
-                <span className="text-sm">{post.likes}</span>
-              </button>
-              <button className="flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-blue-500 transition-colors">
-                <MessageCircle className="w-5 h-5" />
-                <span className="text-sm">{post.comments}</span>
-              </button>
-              <button className="flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-green-500 transition-colors">
-                <Share2 className="w-5 h-5" />
-                <span className="text-sm">{post.shares}</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </Card>
-    </motion.div>
-  );
+        </Card>
+      </motion.div>
+    );
+  };
 
   const EventCard: React.FC<typeof events[0]> = (event) => (
     <motion.div
@@ -203,10 +217,10 @@ const CommunityPage: React.FC = () => {
         <div className="p-6">
           <div className="flex items-start justify-between mb-4">
             <div>
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">
+              <h3 className="text-lg font-semibold fg-primary mb-2">
                 {event.title}
               </h3>
-              <Badge variant={event.type === 'workshop' ? 'default' : event.type === 'challenge' ? 'warning' : 'secondary'} size="sm">
+              <Badge variant="default" size="sm">
                 {event.type}
               </Badge>
             </div>
@@ -215,11 +229,11 @@ const CommunityPage: React.FC = () => {
             </Button>
           </div>
 
-          <p className="text-gray-600 dark:text-gray-300 text-sm mb-4">
+          <p className="text-fg-muted text-sm mb-4">
             {event.description}
           </p>
 
-          <div className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+          <div className="space-y-2 text-fg-muted text-sm">
             <div className="flex items-center gap-2">
               <Calendar className="w-4 h-4" />
               <span>{event.date}</span>
@@ -236,9 +250,9 @@ const CommunityPage: React.FC = () => {
 
           {/* Progress bar */}
           <div className="mt-4">
-            <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+            <div className="w-full bg-border rounded-full h-2">
               <div 
-                className="bg-purple-600 h-2 rounded-full transition-all duration-300"
+                className="bg-primary rounded-full h-2 rounded-full"
                 style={{ width: `${(event.participants / event.maxParticipants) * 100}%` }}
               />
             </div>
@@ -259,7 +273,7 @@ const CommunityPage: React.FC = () => {
             <div className="flex items-center gap-3">
               <span className="text-2xl">{challenge.badge}</span>
               <div>
-                <h3 className="font-semibold text-gray-900 dark:text-gray-100">
+                <h3 className="font-semibold fg-primary">
                   {challenge.title}
                 </h3>
                 <Badge variant="secondary" size="sm">
@@ -267,24 +281,24 @@ const CommunityPage: React.FC = () => {
                 </Badge>
               </div>
             </div>
-            <TrendingUp className="w-5 h-5 text-green-500" />
+            <TrendingUp className="w-5 h-5 text-primary" />
           </div>
 
           {/* Progress */}
           <div className="mb-4">
-            <div className="flex justify-between text-sm text-gray-600 dark:text-gray-400 mb-2">
+            <div className="flex justify-between text-fg-muted text-sm mb-2">
               <span>Progress</span>
               <span>{challenge.progress}/{challenge.total} days</span>
             </div>
-            <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
+            <div className="w-full bg-border rounded-full h-3">
               <div 
-                className="bg-gradient-to-r from-purple-500 to-pink-500 h-3 rounded-full transition-all duration-300"
+                className="bg-primary rounded-full h-3 rounded-full transition-all duration-300"
                 style={{ width: `${(challenge.progress / challenge.total) * 100}%` }}
               />
             </div>
           </div>
 
-          <div className="flex items-center justify-between text-sm text-gray-600 dark:text-gray-400">
+          <div className="flex items-center justify-between text-fg-muted text-sm">
             <div className="flex items-center gap-2">
               <Users className="w-4 h-4" />
               <span>{challenge.participants} participants</span>
@@ -299,7 +313,7 @@ const CommunityPage: React.FC = () => {
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-pink-50 dark:from-gray-900 dark:via-gray-800 dark:to-purple-900">
+    <div className="min-h-screen bg-bg">
       <div className="max-w-7xl mx-auto px-4 py-8">
         {/* Header */}
         <motion.div
@@ -307,10 +321,10 @@ const CommunityPage: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-12"
         >
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-gray-100">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-fg">
             Yoga Community
           </h1>
-          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+          <p className="text-fg-muted max-w-2xl mx-auto">
             Connect, share, and grow with fellow yoga enthusiasts from around the world
           </p>
         </motion.div>
@@ -330,6 +344,7 @@ const CommunityPage: React.FC = () => {
                 onChange={(e) => setSearchTerm(e.target.value)}
                 icon={<Search className="w-5 h-5" />}
                 className="w-full"
+                error={searchError}
               />
             </div>
             <Button
@@ -372,6 +387,7 @@ const CommunityPage: React.FC = () => {
                       <Input
                         placeholder="Share your yoga journey..."
                         className="mb-4"
+                        error={searchError}
                       />
                       <div className="flex justify-between">
                         <div className="flex gap-2">
