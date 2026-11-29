@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { clsx, type ClassValue } from 'clsx';
 
 function cn(...inputs: ClassValue[]) {
@@ -16,28 +15,28 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
   ({ className, label, error, icon, variant = 'default', ...props }, ref
 ) => {
-  const baseStyles = 'w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-offset-2 transition-all duration-200 outline-none';
-  
+  const baseStyles = 'input-field';
+
   const variants = {
-    default: 'border-gray-300 focus:border-purple-500 focus:ring-purple-500 bg-white',
-    ghost: 'border-transparent focus:border-purple-500 focus:ring-purple-500 bg-gray-50',
+    default: 'border-gray-300 focus:border-primary focus:ring-primary bg-white dark:bg-gray-800',
+    ghost: 'border-transparent focus:border-primary focus:ring-primary bg-gray-50',
   };
 
   return (
     <div className="space-y-2">
       {label && (
-        <label className="block text-sm font-medium text-gray-700 mb-1">
+        <label className="block text-sm font-medium fg-muted mb-1">
           {label}
         </label>
       )}
       <div className="relative">
         {icon && (
-          <div className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+          <div className="absolute left-3 top-1/2 transform -translate-y-1/2 text-fg-muted">
             {icon}
           </div>
         )}
-        <motion.input
-          whileFocus={{ scale: 1.02 }}
+        <input
+          ref={ref}
           className={cn(
             baseStyles,
             variants[variant],
@@ -45,17 +44,15 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             error && 'border-red-500 focus:border-red-500 focus:ring-red-500',
             className
           )}
-          ref={ref}
           {...(props as any)}
         />
         {error && (
-          <motion.p
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
+          <p
             className="text-red-600 text-sm mt-1"
+            role="alert"
           >
             {error}
-          </motion.p>
+          </p>
         )}
       </div>
     </div>
