@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { clsx, type ClassValue } from 'clsx';
 
 function cn(...inputs: ClassValue[]) {
@@ -20,12 +19,12 @@ const Badge: React.FC<BadgeProps> = ({
   children,
   ...props
 }) => {
-  const baseStyles = 'inline-flex items-center justify-center font-medium transition-all duration-200';
-  
+  const baseStyles = 'inline-flex items-center justify-center rounded-md transition-colors';
+
   const variants = {
-    default: 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200',
-    primary: 'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200',
-    secondary: 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200',
+    default: 'bg-gray-100 text-gray-900 dark:bg-gray-800 dark:text-gray-100',
+    primary: 'bg-primary text-white dark:bg-purple-600 dark:text-white',
+    secondary: 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200',
     success: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
     warning: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200',
     error: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200',
@@ -38,9 +37,7 @@ const Badge: React.FC<BadgeProps> = ({
   };
 
   return (
-    <motion.span
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
+    <span
       className={cn(
         baseStyles,
         variants[variant],
@@ -54,15 +51,15 @@ const Badge: React.FC<BadgeProps> = ({
         <span className={cn(
           'w-2 h-2 rounded-full',
           variant === 'default' && 'bg-gray-500',
-          variant === 'primary' && 'bg-purple-500',
-          variant === 'secondary' && 'bg-blue-500',
+          variant === 'primary' && 'bg-primary',
+          variant === 'secondary' && 'bg-gray-500',
           variant === 'success' && 'bg-green-500',
           variant === 'warning' && 'bg-yellow-500',
           variant === 'error' && 'bg-red-500'
         )} />
       )}
       {!dot && children}
-    </motion.span>
+    </span>
   );
 };
 
