@@ -9,13 +9,30 @@ import { Badge } from '../../components/ui/Badge';
 import { Avatar } from '../../components/ui/Avatar';
 import { Modal } from '../../components/ui/Modal';
 import { Calendar, Clock, Users, CreditCard, Check, AlertCircle } from 'lucide-react';
+import { useAppStore } from '../../lib/store';
+import { formatPrice, formatDate } from '../../lib/utils';
 
 const BookingPage: React.FC = () => {
-  const [selectedClass, setSelectedClass] = React.useState<any>(null);
+  const [selectedClass, setSelectedClass] = React.useState<Class | null>(null);
   const [selectedDate, setSelectedDate] = React.useState('');
   const [selectedTime, setSelectedTime] = React.useState('');
   const [showPaymentModal, setShowPaymentModal] = React.useState(false);
   const [bookingStep, setBookingStep] = React.useState(1);
+  const { user, isLoading } = useAppStore();
+
+  interface Class {
+    id: string;
+    title: string;
+    instructor: string;
+    level: string;
+    duration: string;
+    price: number;
+    rating: number;
+    spots: number;
+    maxStudents: number;
+    image: string;
+    description: string;
+  }
 
   const classes = [
     {
@@ -57,7 +74,7 @@ const BookingPage: React.FC = () => {
     return date.toISOString().split('T')[0];
   });
 
-  const handleClassSelect = (classItem: any) => {
+  const handleClassSelect = (classItem: Class) => {
     setSelectedClass(classItem);
     setBookingStep(2);
   };
@@ -68,23 +85,36 @@ const BookingPage: React.FC = () => {
     }
   };
 
-  const handlePayment = () => {
-    setShowPaymentModal(true);
-  };
+  const [paymentError, setPaymentError] = React.useState<string | null>(null);
 
-  const handleBookingComplete = () => {
-    // Handle booking completion
-    console.log('Booking completed:', {
-      class: selectedClass,
-      date: selectedDate,
-      time: selectedTime
-    });
-    // Reset form
+  const handlePayment = async () => {
+    let error = null;
+    
+    if (!user) {
+      error = 'User not logged in';
+    }
+    
+    if (selectedClass?.price !== 25 && selectedClass?.price !== 20) {
+      error = 'Invalid pricing';
+    }
+    
+    setPaymentError(error);
+    
+    if (error) return;
+    
+    setShowPaymentModal(false);
+    setBookingStep(1);
     setSelectedClass(null);
     setSelectedDate('');
     setSelectedTime('');
-    setBookingStep(1);
-    setShowPaymentModal(false);
+  };
+
+  const handleBookingComplete = async () => {
+    if (!selectedClass || !selectedDate || !selectedTime) {
+      return;
+    }
+
+    setShowPaymentModal(true);
   };
 
   return (
@@ -325,12 +355,7 @@ const BookingPage: React.FC = () => {
                   <div className="flex justify-between">
                     <span className="text-gray-600 dark:text-gray-400">Date:</span>
                     <span className="font-medium text-gray-900 dark:text-gray-100">
-                      {new Date(selectedDate).toLocaleDateString('en-US', { 
-                        weekday: 'long',
-                        year: 'numeric',
-                        month: 'long',
-                        day: 'numeric'
-                      })}
+                      {formatDate(selectedDate)}
                     </span>
                   </div>
                   <div className="flex justify-between">
@@ -361,6 +386,7 @@ const BookingPage: React.FC = () => {
                   <Input
                     placeholder="Card Number"
                     icon={<CreditCard className="w-5 h-5" />}
+                    error={paymentError}
                   />
                   <div className="grid grid-cols-2 gap-4">
                     <Input placeholder="MM/YY" />
@@ -380,7 +406,8 @@ const BookingPage: React.FC = () => {
               </Button>
               <Button
                 variant="primary"
-                onClick={handlePayment}
+                onClick={handleBookingComplete}
+                disabled={isLoading}
               >
                 Complete Booking
               </Button>
@@ -407,7 +434,7 @@ const BookingPage: React.FC = () => {
             </p>
             <Button
               variant="primary"
-              onClick={handleBookingComplete}
+              onClick={handlePayment}
               className="w-full"
             >
               Done
