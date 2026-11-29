@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { clsx, type ClassValue } from 'clsx';
 
 function cn(...inputs: ClassValue[]) {
@@ -34,27 +33,27 @@ const Progress: React.FC<ProgressProps> = ({
   };
 
   const variants = {
-    default: 'bg-gray-200 dark:bg-gray-700',
-    success: 'bg-green-200 dark:bg-green-900',
-    warning: 'bg-yellow-200 dark:bg-yellow-900',
-    error: 'bg-red-200 dark:bg-red-900',
+    default: 'bg-border',
+    success: 'bg-green-200 dark:bg-green-800',
+    warning: 'bg-yellow-200 dark:bg-yellow-800',
+    error: 'bg-red-200 dark:bg-red-800',
   };
 
   const fillVariants = {
-    default: 'bg-gradient-to-r from-purple-500 to-pink-500',
-    success: 'bg-gradient-to-r from-green-500 to-emerald-500',
-    warning: 'bg-gradient-to-r from-yellow-500 to-orange-500',
-    error: 'bg-gradient-to-r from-red-500 to-pink-500',
+    default: 'bg-primary',
+    success: 'bg-green-500',
+    warning: 'bg-yellow-500',
+    error: 'bg-red-500',
   };
 
   return (
     <div className={cn('w-full', className)} {...(props as any)}>
       {showLabel && (
         <div className="flex justify-between items-center mb-2">
-          <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+          <span className="text-sm font-medium text-fg-muted">
             Progress
           </span>
-          <span className="text-sm font-medium text-gray-900 dark:text-gray-100">
+          <span className="text-sm font-medium fg-primary">
             {Math.round(percentage)}%
           </span>
         </div>
@@ -67,14 +66,12 @@ const Progress: React.FC<ProgressProps> = ({
           variants[variant]
         )}
       >
-        <motion.div
+        <div
           className={cn(
-            'h-full rounded-full transition-all duration-500 ease-out',
+            'h-full rounded-full transition-colors duration-500 ease-out',
             fillVariants[variant]
           )}
-          initial={{ width: 0 }}
-          animate={{ width: `${percentage}%` }}
-          transition={{ duration: animated ? 0.5 : 0, ease: 'easeOut' }}
+          style={{ width: `${percentage}%` }}
         />
       </div>
     </div>
