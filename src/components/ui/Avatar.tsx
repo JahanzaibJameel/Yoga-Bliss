@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { User } from 'lucide-react';
 import { clsx, type ClassValue } from 'clsx';
@@ -60,9 +61,12 @@ const Avatar: React.FC<AvatarProps> = ({
         )}
       >
         {src && !imageError && (
-          <img
+          <Image
             src={src}
-            alt={alt}
+            alt={alt ?? fallback ?? 'avatar'}
+            width={80}
+            height={80}
+            unoptimized
             className={cn(
               'w-full h-full object-cover',
               !imageLoaded && 'opacity-0'
