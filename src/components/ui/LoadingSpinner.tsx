@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { clsx, type ClassValue } from 'clsx';
 
 function cn(...inputs: ClassValue[]) {
@@ -8,10 +7,10 @@ function cn(...inputs: ClassValue[]) {
 
 export interface LoadingSpinnerProps {
   size?: 'sm' | 'md' | 'lg';
-  color?: 'purple' | 'white';
+  color?: 'primary' | 'white';
 }
 
-const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({ size = 'md', color = 'purple' }) => {
+const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({ size = 'md', color = 'primary' }) => {
   const sizes = {
     sm: 'w-4 h-4',
     md: 'w-6 h-6',
@@ -19,16 +18,15 @@ const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({ size = 'md', color = 'p
   };
 
   const colors = {
-    purple: 'text-purple-600',
+    primary: 'text-primary',
     white: 'text-white',
   };
 
   return (
     <div className="flex items-center justify-center">
-      <motion.div
-        animate={{ rotate: 360 }}
-        transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
+      <span
         className={cn(sizes[size], colors[color])}
+        aria-hidden="true"
       >
         <svg
           className="w-full h-full"
@@ -43,7 +41,7 @@ const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({ size = 'md', color = 'p
             d="M4 4v16h1.4a1 1 0 00.6.6v.8a1 1 0 00.6.6h6.8a1 1 0 00.6-.6v-.8a1 1 0 00-.6-.6H4z"
           />
         </svg>
-      </motion.div>
+      </span>
     </div>
   );
 };
