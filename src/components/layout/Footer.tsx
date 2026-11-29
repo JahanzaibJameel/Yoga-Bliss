@@ -44,7 +44,7 @@ const Footer: React.FC = () => {
   ];
 
   return (
-    <footer className="bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800">
+    <footer className="border-t border-border bg-card/90">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
           {/* Brand Section */}
@@ -54,22 +54,20 @@ const Footer: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
             >
-              <h3 className="text-2xl font-bold gradient-text mb-4">Yoga Bliss</h3>
-              <p className="text-gray-600 dark:text-gray-400 mb-6 max-w-md">
+              <h3 className="text-2xl font-bold fg-primary mb-4">Yoga Bliss</h3>
+              <p className="text-fg-muted mb-6 max-w-md">
                 Transform your mind, body, and soul with our comprehensive yoga platform. 
                 Join millions finding their inner peace.
               </p>
               
               {/* Newsletter */}
               <div className="space-y-4">
-                <h4 className="font-semibold text-gray-900 dark:text-gray-100">
-                  Subscribe to our newsletter
-                </h4>
+                <h4 className="font-semibold fg-primary">Subscribe to our newsletter</h4>
                 <div className="flex gap-2">
                   <Input
                     type="email"
                     placeholder="Enter your email"
-                    className="flex-1"
+                    className="flex-1 rounded-none bg-transparent border-b focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                   <Button variant="primary" size="sm">
                     Subscribe
@@ -87,19 +85,16 @@ const Footer: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 + categoryIndex * 0.1 }}
             >
-              <h4 className="font-semibold text-gray-900 dark:text-gray-100 capitalize mb-4">
-                {category}
-              </h4>
-              <ul className="space-y-2">
+              <h4 className="font-semibold fg-primary capitalize mb-4">{category}</h4>
+              <ul className="space-y-2 text-fg-muted text-sm">
                 {links.map((link) => (
                   <li key={link.name}>
-                    <motion.a
+                    <a
                       href={link.href}
-                      whileHover={{ x: 5 }}
-                      className="text-gray-600 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors"
+                      className="hover-underline transition-colors"
                     >
                       {link.name}
-                    </motion.a>
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -108,21 +103,21 @@ const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Section */}
-        <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700">
+        <div className="mt-12 pt-8 border-t border-border">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             {/* Copyright */}
             <motion.p
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               transition={{ delay: 0.5 }}
-              className="text-gray-600 dark:text-gray-400 text-sm"
+              className="text-fg-muted text-sm"
             >
               © {currentYear} Yoga Bliss. All rights reserved.
             </motion.p>
 
             {/* Social Links */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
+              initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.6 }}
               className="flex items-center space-x-4"
@@ -131,12 +126,12 @@ const Footer: React.FC = () => {
                 <motion.a
                   key={social.label}
                   href={social.href}
-                  whileHover={{ scale: 1.2, rotate: 5 }}
-                  whileTap={{ scale: 0.9 }}
-                  className="p-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-purple-100 dark:hover:bg-purple-900 transition-colors"
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="rounded-lg p-2 hover:bg-primary/10 transition-colors flex items-center justify-center"
                   aria-label={social.label}
                 >
-                  <social.icon className="w-4 h-4 text-gray-600 dark:text-gray-400" />
+                  <social.icon className="w-4 h-4" />
                 </motion.a>
               ))}
             </motion.div>
