@@ -21,47 +21,23 @@ export const useTheme = create<ThemeState>()(
   )
 );
 
-export function useThemeEffect() {
-  const { theme, setTheme } = useTheme();
+export const useThemeEffect = () => {
+  const theme = useTheme((state) => state.theme);
 
   useEffect(() => {
     const root = document.documentElement;
-    
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-  }, [theme]);
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
 
-  useEffect(() => {
-    const root = document.documentElement;
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    
-    if (theme === 'system') {
-      if (mediaQuery.matches) {
-        root.classList.add('dark');
-      } else {
-        root.classList.remove('dark');
-      }
-    }
-
-    const handleChange = (e: MediaQueryListEvent) => {
-      if (theme === 'system') {
-        if (e.matches) {
-          root.classList.add('dark');
-        } else {
-          root.classList.remove('dark');
-        }
-      }
+    const apply = () => {
+      const resolved = theme === 'system' ? (media.matches ? 'dark' : 'light') : theme;
+      root.classList.toggle('dark', resolved === 'dark');
+      root.classList.toggle('light', resolved === 'light');
+      root.style.colorScheme = resolved;
     };
 
-    mediaQuery.addEventListener('change', handleChange);
-    
-    return () => {
-      mediaQuery.removeEventListener('change', handleChange);
-    };
-  }, [theme]);
+    apply();
+    media.addEventListener('change', apply);
 
-  return { theme, setTheme };
-}
+    return () => media.removeEventListener('change', apply);
+  }, [theme]);
+};
