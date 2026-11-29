@@ -2,46 +2,40 @@
 
 ## Supported Versions
 
-| Version | Supported          |
-|---------|--------------------|
-| 1.0.0   | :white_check_mark: |
+This project tracks the latest commit on the default branch. Security fixes are applied to the current codebase.
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability, please report it privately. **Do not open a public issue.**
+If you discover a security vulnerability, please report it responsibly:
 
-### How to Report
+1. **Do not** open a public GitHub issue
+2. Email the maintainers with details of the vulnerability
+3. Include steps to reproduce, impact assessment, and suggested remediation if possible
 
-1. Send an email to: security@yogabliss.com
-2. Include as much detail as possible:
-   - Description of the vulnerability
-   - Steps to reproduce
-   - Potential impact
-   - Any proof-of-concept code
+We will acknowledge receipt within 48 hours and provide a timeline for fixes.
 
-### Response Timeline
+## Security Measures
 
-- **Initial Response**: Within 48 hours
-- **Detailed Assessment**: Within 7 days
-- **Resolution**: As soon as possible, based on severity
+### Headers & Middleware
+- Content Security Policy (CSP) with nonce-based script loading via `src/middleware.ts`
+- `X-Frame-Options: DENY`
+- `X-Content-Type-Options: nosniff`
+- `Referrer-Policy: strict-origin-when-cross-origin`
+- `Strict-Transport-Security: max-age=31536000; includeSubDomains`
+- `unsafe-eval` is only enabled in development for React debugging
 
-### Security Best Practices
+### Dependency Security
+- **braces (CVE-2026-93687 / GHSA-vfj7-8cjw-p6xm)**: Vendored and patched at `patches/braces@3.0.4`. The fix enforces a maximum brace nesting depth of 100 in the parser with defense-in-depth guards in the AST walkers, preventing uncontrolled recursion/stack overflow. The package is installed via npm workspaces.
+- npm overrides used for transitive dependencies where needed (`js-yaml`, `argparse`)
+- Run `npm audit` regularly; current status: **0 vulnerabilities**
 
-This application follows security best practices:
+### Best Practices
+- TypeScript strict mode enabled
+- No secrets committed to the repository
+- Environment variables use `.env.local` (gitignored)
+- Dependencies updated regularly
 
-- Input validation and sanitization
-- Authentication and authorization
-- Secure data transmission (HTTPS)
-- Environment variable protection
-- Regular dependency updates
-- Security headers implementation
+## Recent Security Fixes
 
-### Supported Security Features
-
-- JWT-based authentication
-- Role-based access control
-- CSRF protection
-- XSS protection
-- SQL injection prevention
-- Rate limiting
-- Secure password hashing
+- **2026-10-21**: Patched `braces` to prevent stack-exhaustion DoS via deeply nested brace patterns (CVE-2026-93687)
+- **2026-10-21**: Hardened CSP in `src/middleware.ts` with nonce-based loading and dev-only `unsafe-eval`
