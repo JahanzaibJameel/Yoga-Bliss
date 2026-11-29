@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { clsx, type ClassValue } from 'clsx';
 
 function cn(...inputs: ClassValue[]) {
@@ -7,7 +6,7 @@ function cn(...inputs: ClassValue[]) {
 }
 
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
-  variant?: 'default' | 'glass' | 'elevated';
+  variant?: 'default' | 'elevated' | 'glass';
   padding?: 'sm' | 'md' | 'lg';
   hover?: boolean;
 }
@@ -15,12 +14,12 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 const Card = React.forwardRef<HTMLDivElement, CardProps>(
   ({ className, variant = 'default', padding = 'md', hover = true, children, ...props }, ref
 ) => {
-  const baseStyles = 'rounded-2xl transition-all duration-300';
-  
+  const baseStyles = 'rounded-xl transition-colors';
+
   const variants = {
-    default: 'bg-white shadow-sm border border-gray-200',
-    glass: 'bg-white/10 backdrop-blur-lg border border-white/20 shadow-lg',
-    elevated: 'bg-white shadow-lg border border-gray-100',
+    default: 'bg-card shadow-sm border border-border',
+    elevated: 'bg-card shadow-md hover:shadow-lg transition-shadow',
+    glass: 'bg-card/80 backdrop-blur-sm border border-white/20 shadow-lg',
   };
 
   const paddings = {
@@ -30,19 +29,19 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
   };
 
   return (
-    <motion.div
-      whileHover={hover ? { y: -4, transition: { duration: 0.2 } } : {}}
+    <div
       ref={ref}
       className={cn(
         baseStyles,
         variants[variant],
         paddings[padding],
+        hover && 'group',
         className
       )}
       {...(props as any)}
     >
       {children}
-    </motion.div>
+    </div>
   );
 });
 
