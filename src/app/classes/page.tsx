@@ -87,7 +87,7 @@ const ClassesPage: React.FC = () => {
 
   const filteredClasses = classes.filter(cls => {
     const matchesSearch = cls.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         cls.instructor.toLowerCase().includes(searchTerm.toLowerCase());
+                           cls.instructor.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCategory = selectedCategory === 'all' || cls.category === selectedCategory;
     const matchesLevel = selectedLevel === 'all' || cls.level === selectedLevel;
     
@@ -96,12 +96,12 @@ const ClassesPage: React.FC = () => {
 
   const ClassCard: React.FC<typeof classes[0]> = (classItem) => (
     <motion.div
-      whileHover={{ y: -5 }}
+      whileHover={{ y: -4 }}
       transition={{ duration: 0.2 }}
     >
-      <Card variant="elevated" className="overflow-hidden group">
-        <div className="relative h-48 bg-gradient-to-br from-purple-400 to-pink-400">
-          <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors" />
+      <Card variant="elevated" className="overflow-hidden">
+        <div className="relative h-48 bg-card border-b">
+          <div className="absolute inset-0 bg-black/10 transition-colors group-hover:bg-black/20" />
           <div className="absolute top-4 right-4">
             <Badge variant="default" size="sm">
               {classItem.category}
@@ -126,7 +126,7 @@ const ClassesPage: React.FC = () => {
         </div>
         
         <div className="p-6">
-          <h3 className="text-xl font-semibold mb-2 text-gray-900 dark:text-gray-100">
+          <h3 className="text-xl font-semibold mb-2 text-fg">
             {classItem.title}
           </h3>
           
@@ -136,12 +136,12 @@ const ClassesPage: React.FC = () => {
               fallback={classItem.instructor}
               className="w-8 h-8"
             />
-            <span className="text-gray-600 dark:text-gray-400 text-sm">
+            <span className="text-fg-muted text-sm">
               {classItem.instructor}
             </span>
           </div>
 
-          <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 line-clamp-2">
+          <p className="text-fg-muted text-sm mb-4 line-clamp-2">
             {classItem.description}
           </p>
 
@@ -149,15 +149,13 @@ const ClassesPage: React.FC = () => {
             <Badge variant="secondary" size="sm">
               {classItem.level}
             </Badge>
-            <span className="text-gray-600 dark:text-gray-400 text-sm">
+            <span className="text-fg-muted text-sm">
               {classItem.schedule}
             </span>
           </div>
 
           <div className="flex items-center justify-between">
-            <span className="text-2xl font-bold text-purple-600 dark:text-purple-400">
-              ${classItem.price}
-            </span>
+            <span className="text-xl font-bold fg-primary">$${classItem.price}</span>
             <Button
               variant="primary"
               size="sm"
@@ -172,7 +170,7 @@ const ClassesPage: React.FC = () => {
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-pink-50 dark:from-gray-900 dark:via-gray-800 dark:to-purple-900">
+    <div className="min-h-screen bg-bg">
       <div className="max-w-7xl mx-auto px-4 py-8">
         {/* Header */}
         <motion.div
@@ -180,10 +178,10 @@ const ClassesPage: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-12"
         >
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-gray-100">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-fg">
             Yoga Classes
           </h1>
-          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+          <p className="text-fg-muted max-w-2xl mx-auto">
             Discover the perfect class for your practice and skill level
           </p>
         </motion.div>
@@ -233,7 +231,7 @@ const ClassesPage: React.FC = () => {
             {levels.map(level => (
               <Button
                 key={level}
-                variant={selectedLevel === level ? 'primary' : 'outline'}
+                variant={selectedLevel === level ? 'primary' : 'secondary'}
                 size="sm"
                 onClick={() => setSelectedLevel(level)}
               >
@@ -250,7 +248,7 @@ const ClassesPage: React.FC = () => {
           transition={{ delay: 0.2 }}
         >
           {filteredClasses.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredClasses.map((classItem, index) => (
                 <motion.div
                   key={classItem.id}
@@ -264,7 +262,7 @@ const ClassesPage: React.FC = () => {
             </div>
           ) : (
             <div className="text-center py-12">
-              <p className="text-gray-600 dark:text-gray-400 text-lg">
+              <p className="text-fg-muted text-lg">
                 No classes found matching your criteria.
               </p>
               <Button
