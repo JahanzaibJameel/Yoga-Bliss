@@ -1,26 +1,31 @@
 import './globals.css';
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import { Inter } from 'next/font/google';
 import { LayoutWrapper } from '../components/layout/LayoutWrapper';
+import StructuredData from '../components/StructuredData';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap', preload: true });
+
+const themeScript = `(function(){try{var t=localStorage.getItem('yoga-bliss-theme');var s=t?JSON.parse(t):null;var v=s&&s.state&&s.state.theme?s.state.theme:'system';var d=v==='dark'||(v==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.classList.toggle('dark',d);r.classList.toggle('light',!d);r.style.colorScheme=d?'dark':'light';}catch(e){}})();`;
 
 export const metadata: Metadata = {
   title: {
-    default: 'Yoga Bliss - Transform Your Mind, Body & Soul',
+    default: 'Yoga Bliss - AI-Powered Yoga Platform | Transform Your Mind, Body & Soul',
     template: '%s | Yoga Bliss'
   },
   description: 'Experience the ultimate yoga platform with AI-powered coaching, VR sessions, gamification, and world-class instructors. Start your wellness journey today.',
   keywords: [
-    'yoga',
-    'meditation',
-    'wellness',
-    'fitness',
-    'mindfulness',
-    'ai coach',
+    'yoga classes online',
+    'ai yoga coach',
     'virtual reality yoga',
-    'online yoga classes',
-    'yoga app'
+    'yoga for beginners',
+    'meditation app',
+    'wellness platform',
+    'online yoga studio',
+    'yoga instructor',
+    'mindfulness training',
+    'fitness and wellness'
   ],
   authors: [{ name: 'Yoga Bliss Team' }],
   creator: 'Yoga Bliss',
@@ -43,18 +48,18 @@ export const metadata: Metadata = {
     siteName: 'Yoga Bliss',
     images: [
       {
-        url: '/og-image.jpg',
-        width: 1200,
-        height: 630,
+        url: '/favicon.ico',
+        width: 256,
+        height: 256,
         alt: 'Yoga Bliss - Transform Your Life',
       },
     ],
   },
   twitter: {
-    card: 'summary_large_image',
+    card: 'summary',
     title: 'Yoga Bliss - Transform Your Mind, Body & Soul',
     description: 'Experience the ultimate yoga platform with AI-powered coaching, VR sessions, gamification, and world-class instructors.',
-    images: ['/og-image.jpg'],
+    images: ['/favicon.ico'],
   },
   robots: {
     index: true,
@@ -73,19 +78,22 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const nonce = (await headers()).get('x-nonce') ?? undefined;
+
   return (
-    <html lang="en" suppressHydrationWarning className={inter.variable}>
+    <html lang="en" suppressHydrationWarning className={inter.variable} nonce={nonce}>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#8b5cf6" />
         <link rel="icon" href="/favicon.ico" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/manifest.json" />
+        <StructuredData />
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="antialiased">
         <LayoutWrapper>
