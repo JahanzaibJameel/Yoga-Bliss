@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { clsx, type ClassValue } from 'clsx';
 
 function cn(...inputs: ClassValue[]) {
@@ -21,8 +20,8 @@ const Skeleton: React.FC<SkeletonProps> = ({
   animation = 'pulse',
   ...props
 }) => {
-  const baseStyles = 'bg-gray-200 dark:bg-gray-700';
-  
+  const baseStyles = 'bg-gray-200 dark:bg-gray-700 rounded';
+
   const variants = {
     text: 'rounded',
     circular: 'rounded-full',
@@ -36,7 +35,7 @@ const Skeleton: React.FC<SkeletonProps> = ({
   };
 
   return (
-    <motion.div
+    <div
       className={cn(
         baseStyles,
         variants[variant],
